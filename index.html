@@ -560,6 +560,9 @@ const DOMAINS = [
   { id: 'social', label: 'Social, accompagnement des personnes' },
   { id: 'sante',  label: 'Santé, soin, psychologie' },
   { id: 'entre',  label: 'Créer ou reprendre une entreprise' },
+  { id: 'art',    label: 'Art, création, design, mode, spectacle' },
+  { id: 'sport',  label: 'Sport et animation' },
+  { id: 'ens',    label: 'Enseignement, éducation' },
   { id: 'secu',   label: 'Sécurité et défense (police, gendarmerie, armées)' }
 ];
 
@@ -610,7 +613,7 @@ const SUBTAGS = {
 };
 
 /* Domaines supplémentaires pour des formations déjà au catalogue. */
-const DOMADD = { 'but-cj': ['secu'], 'licence': ['secu'], 'bts-tour': ['mkt'] };
+const DOMADD = { 'but-cj': ['secu'], 'licence': ['secu'], 'bts-tour': ['mkt'], 'but-mmi': ['art'], 'bts-com': ['art'], 'but-infocom': ['art'], 'but-cs': ['ens'] };
 
 const STYLES = [
   { id: 'contact',   label: 'Être au contact des gens' },
@@ -1017,6 +1020,90 @@ FORMATIONS.push(
   }
 );
 
+/* Compléments : enseignement, sport, logistique, notariat, langues, art. */
+FORMATIONS.push(
+  {
+    id: 'lpe', nom: 'Licence professorat des écoles (LPE)', type: 'Licence', duree: '3 ans (bac+3), puis master après le concours',
+    hz: { court: 0, moyen: 1.5, long: 2 }, alt: 0, altTxt: 'Formation à temps plein, avec des stages', ex: 3, cout: 'public', gen: 0,
+    dom: ['ens'], styles: ['contact', 'organiser'],
+    pourquoi: "Préparer le concours de professeur des écoles, passé à la fin de la licence. En cas de réussite : master rémunéré de deux ans.",
+    vig: "Français et mathématiques solides indispensables, et les bacheliers technologiques y sont minoritaires. Une autre licence permet aussi de passer le concours.",
+    suite: "Concours, puis master Enseignement et éducation ; sinon métiers de l'éducation et de l'animation.",
+    local: "Sur Parcoursup, chercher « licence professorat des écoles » dans l'académie de Bordeaux.",
+    q: ["Mon niveau en français et en mathématiques est-il suffisant ?", "Quel plan B si je ne réussis pas le concours ?"]
+  },
+  {
+    id: 'staps', nom: 'Licence STAPS (sciences et techniques des activités physiques et sportives)', type: 'Licence', duree: '3 ans (bac+3), puis master possible',
+    hz: { court: 0, moyen: 1.5, long: 2 }, alt: 0, altTxt: 'Formation à temps plein', ex: 3, cout: 'public', gen: 0,
+    dom: ['sport', 'ens'], styles: ['contact', 'organiser'],
+    pourquoi: "Se former à l'éducation, à l'entraînement, à l'activité physique adaptée ou au management du sport.",
+    vig: "La pratique sportive n'est qu'environ un tiers de l'emploi du temps ; beaucoup de sciences. Places limitées et accès plus difficile après un bac technologique.",
+    suite: "Master (dont les métiers de l'enseignement de l'EPS), ou emploi dans le sport.",
+    local: "Sur Parcoursup, chercher « STAPS » à Bordeaux et lire les attendus.",
+    q: ["Quels engagements sportifs ou d'animation mettre en avant ?", "Quel plan B si je ne suis pas admis ?"]
+  },
+  {
+    id: 'bpjeps', nom: 'BPJEPS et diplômes professionnels du sport et de l\'animation', type: 'Diplôme d\'État', duree: 'Environ 1 an, parfois plus',
+    hz: { court: 2, moyen: 1, long: 0.5 }, alt: 2, altTxt: 'Souvent en apprentissage', ex: 2, cout: 'public', gen: 0,
+    dom: ['sport'], styles: ['contact', 'organiser'],
+    pourquoi: "Une formation de terrain pour encadrer des activités sportives ou d'animation.",
+    vig: "Tests d'entrée (dont physiques) et coût variable selon l'organisme et le statut : à vérifier.",
+    suite: "Éducateur sportif, coach, animateur.",
+    local: "Se renseigner auprès des organismes de formation et des CFA du sport en Nouvelle-Aquitaine (hors Parcoursup pour beaucoup).",
+    q: ["Quels tests d'entrée et comment m'y préparer ?", "Quel coût, et l'apprentissage est-il possible ?"]
+  },
+  {
+    id: 'bts-gtla', nom: 'BTS GTLA - Gestion des transports et logistique associée', type: 'BTS', duree: '2 ans (bac+2)',
+    hz: { court: 2, moyen: 1, long: 0.5 }, alt: 1, altTxt: 'Possible selon l\'établissement', ex: 1, cout: 'public', gen: 0,
+    dom: ['logi'], styles: ['organiser', 'chiffres'],
+    pourquoi: "Organiser et suivre des opérations de transport et de logistique, en France et à l'international.",
+    vig: "Réactivité, anglais utile, imprévus fréquents.",
+    suite: "Emploi d'exploitant transport ou de logisticien, ou licence professionnelle.",
+    local: "Sur Parcoursup, chercher « BTS GTLA » en Gironde et en Nouvelle-Aquitaine.",
+    q: ["Quels employeurs recrutent en alternance ?", "BTS GTLA ou BUT MLT pour mon profil ?"]
+  },
+  {
+    id: 'bts-cjn', nom: 'BTS Collaborateur juriste notarial (ancien BTS Notariat)', type: 'BTS', duree: '2 ans (bac+2)',
+    hz: { court: 2, moyen: 1.5, long: 1 }, alt: 1, altTxt: 'Possible selon l\'établissement', ex: 2, cout: 'public', gen: 0,
+    dom: ['droit'], styles: ['organiser', 'contact'],
+    pourquoi: "Assister un notaire : préparer des actes (ventes, successions, contrats de mariage), accomplir les formalités, accueillir les clients.",
+    vig: "Rigueur et qualité de l'écrit indispensables. Ce BTS ne fait pas de vous un notaire.",
+    suite: "Emploi en office notarial, ou poursuite d'études juridiques.",
+    local: "Sur Parcoursup, chercher « BTS Collaborateur juriste notarial » et élargir aux régions voisines.",
+    q: ["Où est proposé ce BTS près de Bordeaux ?", "Quelles poursuites possibles ensuite ?"]
+  },
+  {
+    id: 'lea', nom: 'Licence LEA - Langues étrangères appliquées', type: 'Licence', duree: '3 ans (bac+3), puis master',
+    hz: { court: 0, moyen: 1.5, long: 2 }, alt: 0, altTxt: 'Formation à temps plein', ex: 3, cout: 'public', gen: 0,
+    dom: ['inter'], styles: ['contact', 'organiser'],
+    pourquoi: "Deux langues étudiées à haut niveau, avec du droit, de l'économie et de la gestion, pour travailler à l'international.",
+    vig: "Un bon niveau dans les deux langues est nécessaire dès l'entrée, avec beaucoup de travail personnel.",
+    suite: "Master (commerce international, tourisme, communication) ou emploi.",
+    local: "Sur Parcoursup, chercher « LEA » à l'université Bordeaux Montaigne.",
+    q: ["Mon niveau dans les deux langues est-il suffisant ?", "Quel plan B : BTS Commerce international ?"]
+  },
+  {
+    id: 'dnmade', nom: 'DN MADE - Diplôme national des métiers d\'art et du design', type: 'Diplôme d\'État', duree: '3 ans (bac+3, grade licence)',
+    hz: { court: 1, moyen: 2, long: 1.5 }, alt: 0, altTxt: 'Surtout à temps plein', ex: 3, cout: 'public', gen: 0,
+    dom: ['art'], styles: ['creer'],
+    pourquoi: "Concevoir et fabriquer : graphisme, espace, objet, mode, matériaux et autres mentions. Candidature sur Parcoursup.",
+    vig: "L'Onisep cite les bacs général, STD2A et certains bacs professionnels, pas STMG : accès difficile sans travaux personnels solides. Frais élevés dans le privé.",
+    suite: "Emploi dans le design et les métiers d'art, ou poursuite en école.",
+    local: "À Bordeaux et en Nouvelle-Aquitaine : comparer les mentions sur Parcoursup.",
+    q: ["Que mettre dans mon dossier de travaux ?", "Quelle mention correspond à ce que j'aime créer ?"]
+  },
+  {
+    id: 'ecole-art', nom: 'Écoles d\'art, licences artistiques, audiovisuel et spectacle', type: 'Art et création', duree: '2 à 5 ans selon la voie',
+    hz: { court: 0.8, moyen: 1.5, long: 2 }, alt: 0, altTxt: 'Surtout à temps plein', ex: 2, cout: 'public', gen: 0,
+    dom: ['art'], styles: ['creer'],
+    pourquoi: "Une porte d'entrée large : écoles supérieures d'art, licences d'arts (plastiques, spectacle, musique, cinéma), BTS des métiers de l'audiovisuel, conservatoires.",
+    vig: "Voies très différentes, souvent avec concours, entretien ou dossier de travaux. Le privé peut coûter cher. Garder un plan B.",
+    suite: "Métiers de la création, de la culture, de l'image et du spectacle.",
+    local: "À Bordeaux : école des beaux-arts (EBABX) et université Bordeaux Montaigne ; le reste sur Parcoursup et l'Onisep.",
+    q: ["Qu'est-ce que je crée déjà, et que puis-je montrer ?", "Concours, université ou BTS : qu'est-ce qui me convient ?"]
+  }
+);
+
 FORMATIONS.forEach(f => {
   f.sub = SUBTAGS[f.id] || [];
   if (DOMADD[f.id]) f.dom = f.dom.concat(DOMADD[f.id]);
@@ -1026,6 +1113,47 @@ const METIERS_MAJ = "Conditions relevées en novembre et décembre 2026 sur des 
 
 /* Catégorie « métier précis » : le chemin réel pour y arriver depuis un bac STMG. */
 const METIERS = [
+  {
+    id: 'creation', famille: 'Art et création', label: "Un métier artistique ou créatif",
+    dom: ['art'], sub: [], lies: ['dnmade', 'ecole-art', 'but-mmi', 'bts-com', 'but-infocom'],
+    intro: "« Créer » recouvre des métiers très différents : il s'agit d'abord de trouver ce que j'aime créer.",
+    voies: [
+      ["Image, graphisme, design, mode", "DN MADE, écoles d'art ou de design."],
+      ["Web, vidéo, multimédia", "BUT MMI, BTS des métiers de l'audiovisuel."],
+      ["Créer pour une marque", "BTS Communication, BUT Information-Communication (dont publicité) : souvent les voies les plus accessibles après STMG."],
+      ["Spectacle, musique, arts plastiques", "Conservatoires, licences artistiques, écoles supérieures d'art."]
+    ],
+    stmg: "La STMG apporte la gestion de projet, la mercatique et le droit, utiles pour vivre de sa création. Il faut montrer des réalisations personnelles.",
+    vig: "Secteurs concurrentiels, revenus parfois irréguliers. Comparer les coûts des écoles privées et la reconnaissance des diplômes.",
+    ou: "Onisep (art et design), Parcoursup, portes ouvertes des écoles.",
+    q: ["Qu'est-ce que j'aime créer, et depuis quand ?", "Quelles réalisations puis-je rassembler cette année ?"]
+  },
+  {
+    id: 'enseignant', famille: 'Enseignement', label: "Professeur des écoles, enseignant",
+    dom: ['ens'], sub: [], lies: ['lpe', 'licence', 'staps'],
+    intro: "On devient enseignant par un concours passé à la fin d'une licence (bac+3), suivi d'un master.",
+    voies: [
+      ["Professeur des écoles", "Licence professorat des écoles conseillée, ou autre licence, puis concours."],
+      ["Collège et lycée", "Licence dans la discipline (économie-gestion, droit, langues, STAPS), puis concours."]
+    ],
+    stmg: "C'est possible depuis un bac STMG, avec un travail soutenu en français et en mathématiques.",
+    vig: "Concours sélectif et affectation pas toujours près de chez soi.",
+    ou: "devenirenseignant.gouv.fr et Parcoursup.",
+    q: ["Quel âge d'élèves et quelle matière m'attirent ?", "Quelle expérience d'encadrement puis-je avoir cette année ?"]
+  },
+  {
+    id: 'sportif', famille: 'Sport et animation', label: "Métiers du sport (coach, éducateur sportif)",
+    dom: ['sport'], sub: [], lies: ['staps', 'bpjeps'],
+    intro: "Encadrer une activité sportive contre rémunération exige un diplôme reconnu.",
+    voies: [
+      ["BPJEPS", "Formation professionnelle, avec des tests d'entrée."],
+      ["Licence STAPS", "3 ans à l'université, avec plusieurs mentions."]
+    ],
+    stmg: "Les deux voies sont ouvertes ; la gestion est un atout pour travailler en club ou à son compte.",
+    vig: "Aimer pratiquer ne suffit pas : pédagogie, sécurité, horaires en soirée et week-end.",
+    ou: "Onisep, Parcoursup, organismes de formation du sport.",
+    q: ["Quel public ai-je envie d'encadrer ?", "BPJEPS ou STAPS avec mon dossier ?"]
+  },
   {
     id: 'com', famille: 'Communication, marketing, événementiel', label: "Chargé de communication, publicité",
     dom: ['mkt'], sub: ['mkt.com'], lies: ['bts-com', 'but-infocom'],
@@ -1218,6 +1346,9 @@ function newState() {
 function overlap(a, b) { return a.filter(x => b.includes(x)); }
 
 const METIER_KEYS = {
+  creation: ['artist', ' art ', ' arts ', 'creati', 'design', 'dessin', 'graphis', ' mode ', 'styliste', 'decorat', 'photograph', 'musicien', 'chanteu', 'comedien', ' acteur', ' actrice', 'cinema', 'theatre', 'jeux video', 'jeu video', 'videaste'],
+  enseignant: ['professeur', ' prof ', 'enseignant', 'instituteur', 'institutrice', 'maitresse'],
+  sportif: [' sport', 'coach sportif', 'preparateur physique'],
   com: ['charge de com', 'chargee de com', 'de communication', 'dans la communication', 'en communication', 'communicant', 'publicit', 'attache de presse', 'attachee de presse'],
   digital: ['community', 'marketing', 'mercatique', 'reseaux sociaux', 'influenc'],
   event: ['evenement', 'event ', 'wedding'],
@@ -1234,7 +1365,7 @@ const METIER_KEYS = {
 function plain(x) { return ' ' + String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + ' '; }
 /* Le métier est saisi librement : on reconnaît ceux pour lesquels une fiche « chemin réel » existe. */
 function metiersOf(s) {
-  const t = plain(s.metierTxt || '');
+  const t = plain(s.metierTxt || '').replace(/creat\w* (de |d.)(mon |ma |une |un |son )?(propre )?(entreprise|societe|boite)/g, '');
   return METIERS.filter(m => (METIER_KEYS[m.id] || []).some(k => t.includes(k))).slice(0, MAX_METIERS);
 }
 function metierLibre(s) { return (s.metierTxt || '').trim(); }
@@ -1340,7 +1471,9 @@ function pickPistes(s) {
   const amb = ranked.find(x => !used.has(x.f.id) && x.f.ex === 3 && x.sc >= 3 && linkedTo(x, s) && passes(x.f, s));
   if (amb) used.add(amb.f.id);
   const planB = x => !used.has(x.f.id) && x.f.ex === 1 && x.f.alt >= 1 && x.f.cout !== 'eleve';
-  const sec = ranked.find(x => planB(x) && linkedTo(x, s)) || ranked.find(x => planB(x) && x.f.gen);
+  const proche = x => !used.has(x.f.id) && x.f.ex === 2 && x.f.cout !== 'eleve' && passes(x.f, s);
+  const sec = ranked.find(x => planB(x) && linkedTo(x, s)) || ranked.find(x => proche(x) && linkedTo(x, s))
+    || (effDom(s).length ? undefined : ranked.find(x => planB(x) && x.f.gen));
   const out = main.map(x => ({ role: 'priorite', f: x.f, sc: x.sc }));
   if (amb) out.push({ role: 'ambition', f: amb.f, sc: amb.sc });
   if (sec) out.push({ role: 'securite', f: sec.f, sc: sec.sc });
@@ -1662,7 +1795,7 @@ function buildPdf(jsPDF, s) {
     y += ls.length * LH(9) + 1.6;
   });
   y += 2;
-  const src = split('Sources : Onisep (après le bac STMG, prépa ECT), plaquettes de l\'IUT de Bordeaux, note SIES 2026 sur la réussite en BTS, rapport du ministère sur les bacheliers technologiques, calendrier Parcoursup 2027, sites de recrutement de la police nationale, de la gendarmerie et des armées, DGAC, Onisep (santé et psychologie), CIDJ (licence portail santé). Les offres et les places changent chaque année : toujours vérifier sur parcoursup.gouv.fr.', CW, 8, false);
+  const src = split('Sources : Onisep (après le bac STMG, prépa ECT), plaquettes de l\'IUT de Bordeaux, note SIES 2026 sur la réussite en BTS, rapport du ministère sur les bacheliers technologiques, calendrier Parcoursup 2027, sites de recrutement de la police nationale, de la gendarmerie et des armées, DGAC, Onisep (santé, psychologie, sport, art), CIDJ (licence portail santé), Parcoursup (devenir enseignant). Les offres et les places changent chaque année : toujours vérifier sur parcoursup.gouv.fr.', CW, 8, false);
   fs(8, false); col(GREY); put(src, M, y, 8);
 
   /* Pieds de page */
