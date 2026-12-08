@@ -570,6 +570,7 @@ const SUBS = [
   { id: 'vente.ecom',    dom: 'vente', label: 'E-commerce, vente en ligne' },
   { id: 'mkt.com',       dom: 'mkt',   label: 'Communication, publicité' },
   { id: 'mkt.digital',   dom: 'mkt',   label: 'Réseaux sociaux, marketing digital' },
+  { id: 'mkt.event',     dom: 'mkt',   label: 'Événementiel : salons, festivals, soirées' },
   { id: 'gestion.compta',dom: 'gestion', label: 'Comptabilité, cabinet d\'expertise' },
   { id: 'gestion.pme',   dom: 'gestion', label: 'Gérer une petite entreprise' },
   { id: 'rh.rh',         dom: 'rh',    label: 'Ressources humaines, paie' },
@@ -596,20 +597,20 @@ const SUBS = [
 const SUBTAGS = {
   'bts-mco': ['vente.magasin'], 'bts-ndrc': ['vente.btob', 'vente.ecom'],
   'but-tc': ['vente.btob', 'vente.ecom', 'vente.magasin'],
-  'bts-com': ['mkt.com', 'mkt.digital'], 'but-mmi': ['num.web', 'mkt.digital', 'mkt.com'],
+  'bts-com': ['mkt.com', 'mkt.digital', 'mkt.event'], 'but-infocom': ['mkt.com', 'mkt.digital', 'mkt.event'], 'but-mmi': ['num.web', 'mkt.digital', 'mkt.com'],
   'bts-cg': ['gestion.compta'], 'dcg': ['gestion.compta'], 'but-gea': ['gestion.compta', 'gestion.pme', 'rh.rh'],
   'bts-gpme': ['gestion.pme'], 'but-gaco': ['gestion.pme', 'rh.rh', 'rh.assist'], 'bts-sam': ['rh.assist'],
   'bts-sio': ['num.appli', 'num.reseaux', 'num.donnees'], 'but-info': ['num.appli', 'num.reseaux', 'num.donnees'],
   'bachelor-info': ['num.appli', 'num.reseaux', 'num.web'],
-  'bts-tour': ['tour.agences', 'tour.aerien', 'tour.event'], 'bts-mhr': ['tour.hotel', 'tour.event'],
-  'bts-ci': ['tour.aerien'], 'bachelor': ['tour.event', 'tour.hotel', 'tour.agences'],
+  'bts-tour': ['tour.agences', 'tour.aerien', 'tour.event', 'mkt.event'], 'bts-mhr': ['tour.hotel', 'tour.event'],
+  'bts-ci': ['tour.aerien'], 'bachelor': ['tour.event', 'tour.hotel', 'tour.agences', 'mkt.event'],
   'concours-secu': ['secu.police', 'secu.gend', 'secu.armee'],
   'ifsi': ['sante.soin'], 'as-ap': ['sante.soin'], 'licence-psy': ['sante.psy'],
   'reeduc': ['sante.reeduc'], 'lps': ['sante.medic'], 'bts-sp3s': ['sante.gestion']
 };
 
 /* Domaines supplémentaires pour des formations déjà au catalogue. */
-const DOMADD = { 'but-cj': ['secu'], 'licence': ['secu'] };
+const DOMADD = { 'but-cj': ['secu'], 'licence': ['secu'], 'bts-tour': ['mkt'] };
 
 const STYLES = [
   { id: 'contact',   label: 'Être au contact des gens' },
@@ -1002,6 +1003,20 @@ FORMATIONS.push(
   }
 );
 
+/* Complément du catalogue : information et communication. */
+FORMATIONS.push(
+  {
+    id: 'but-infocom', nom: 'BUT Information-Communication', type: 'BUT', duree: '3 ans (bac+3)',
+    hz: { court: 1, moyen: 2, long: 1.5 }, alt: 1, altTxt: 'Selon le parcours : à partir de la 2e ou de la 3e année', ex: 2, cout: 'public', gen: 0,
+    dom: ['mkt'], styles: ['creer', 'contact', 'organiser'],
+    pourquoi: "Concevoir une stratégie et des supports de communication. Plusieurs parcours, dont communication des organisations et publicité.",
+    vig: "Sélection sur dossier : la qualité de l'expression écrite et orale et la curiosité pour l'actualité comptent. Le parcours se choisit sur Parcoursup.",
+    suite: "Emploi en agence ou en service communication, master ou école spécialisée.",
+    local: "IUT Bordeaux Montaigne (Bordeaux). Comparer les parcours et leurs places pour les bacheliers technologiques sur Parcoursup.",
+    q: ["Quel parcours choisir : communication des organisations ou publicité ?", "Que regarde la commission dans un dossier STMG ?"]
+  }
+);
+
 FORMATIONS.forEach(f => {
   f.sub = SUBTAGS[f.id] || [];
   if (DOMADD[f.id]) f.dom = f.dom.concat(DOMADD[f.id]);
@@ -1011,6 +1026,48 @@ const METIERS_MAJ = "Conditions relevées en novembre et décembre 2026 sur des 
 
 /* Catégorie « métier précis » : le chemin réel pour y arriver depuis un bac STMG. */
 const METIERS = [
+  {
+    id: 'com', famille: 'Communication, marketing, événementiel', label: "Chargé de communication, publicité",
+    dom: ['mkt'], sub: ['mkt.com'], lies: ['bts-com', 'but-infocom'],
+    intro: "On y accède à partir de bac+2 ; beaucoup de postes demandent bac+3 ou bac+5.",
+    voies: [
+      ["BTS Communication", "2 ans, puis emploi d'assistant ou poursuite d'études."],
+      ["BUT Information-Communication", "3 ans, parcours communication des organisations ou publicité."],
+      ["Poursuite à bac+5", "Master ou école de communication (comparer les coûts et la reconnaissance du diplôme)."]
+    ],
+    stmg: "La mercatique, le management et le travail en projet sont de bons atouts. Soigner l'écrit.",
+    vig: "Secteur attractif et concurrentiel : stages, alternance et réalisations personnelles font la différence.",
+    ou: "Onisep, Parcoursup, journées portes ouvertes.",
+    q: ["Quelles réalisations puis-je montrer dans mon dossier ?", "BTS ou BUT : que me conseillez-vous ?"]
+  },
+  {
+    id: 'digital', famille: 'Communication, marketing, événementiel', label: "Community manager, marketing digital",
+    dom: ['mkt'], sub: ['mkt.digital'], lies: ['but-infocom', 'but-mmi', 'but-tc', 'bts-com'],
+    intro: "Animer les réseaux d'une marque, créer des contenus, suivre les résultats d'une campagne.",
+    voies: [
+      ["BUT TC, MMI ou Information-Communication", "3 ans : commerce et marketing (TC), web et contenus (MMI), communication (Info-Com)."],
+      ["BTS Communication", "2 ans, avec une poursuite possible."],
+      ["Spécialisation", "Licence professionnelle, master ou école en marketing digital."]
+    ],
+    stmg: "La mercatique du bac STMG est directement utile : cible, positionnement, relation client.",
+    vig: "Ce n'est pas seulement publier : il faut écrire, analyser des chiffres et suivre des outils qui changent vite.",
+    ou: "Onisep, Parcoursup, offres d'alternance pour voir les compétences demandées.",
+    q: ["Qu'est-ce qui m'attire le plus : créer, analyser ou vendre ?", "Quel projet puis-je mener cette année pour me tester ?"]
+  },
+  {
+    id: 'event', famille: 'Communication, marketing, événementiel', label: "Chef de projet événementiel",
+    dom: ['mkt', 'tour'], sub: ['mkt.event', 'tour.event'], lies: ['bts-com', 'but-infocom', 'bts-tour', 'but-tc', 'bachelor'],
+    intro: "Organiser des salons, congrès, festivals ou mariages : budget, prestataires, planning. On débute souvent comme assistant.",
+    voies: [
+      ["Par la communication", "BTS Communication ou BUT Information-Communication."],
+      ["Par le tourisme ou le commerce", "BTS Tourisme ou BUT TC, avec des stages dans l'événementiel."],
+      ["École spécialisée", "Bachelors privés : vérifier le coût total et la reconnaissance du titre."]
+    ],
+    stmg: "L'organisation de projet, la gestion et la relation client sont des atouts.",
+    vig: "Soirées et week-ends, pics de stress, contrats parfois courts. Le tester par un job ou un bénévolat.",
+    ou: "Onisep, Parcoursup, bénévolat dans des festivals et salons de la région.",
+    q: ["Quelle expérience d'organisation puis-je acquérir cette année ?", "Quel plan B si le secteur recrute peu près de chez moi ?"]
+  },
   {
     id: 'psy', famille: 'Santé et psychologie', label: "Psychologue",
     dom: ['sante'], sub: ['sante.psy'], lies: ['licence-psy'],
@@ -1161,6 +1218,9 @@ function newState() {
 function overlap(a, b) { return a.filter(x => b.includes(x)); }
 
 const METIER_KEYS = {
+  com: ['charge de com', 'chargee de com', 'de communication', 'dans la communication', 'en communication', 'communicant', 'publicit', 'attache de presse', 'attachee de presse'],
+  digital: ['community', 'marketing', 'mercatique', 'reseaux sociaux', 'influenc'],
+  event: ['evenement', 'event ', 'wedding'],
   psy: ['psycholog', ' psy ', 'psycho '],
   infirmier: ['infirm'],
   asap: ['aide-soignant', 'aide soignant', 'puericult'],
