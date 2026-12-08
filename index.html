@@ -1870,7 +1870,7 @@ function step0() {
     + '<div class="grid3">'
     + '<label class="f">Prénom<input id="prenom" type="text" autocomplete="off" value="' + esc(S.prenom) + '"></label>'
     + '<label class="f">Nom<input id="nom" type="text" autocomplete="off" value="' + esc(S.nom) + '"></label>'
-    + '<label class="f">Classe<select id="classe">' + ['TMG2', 'TMG3', 'TMG4'].map(c => '<option' + (S.classe === c ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></label>'
+    + '<label class="f">Classe<select id="classe">' + ['TMG1', 'TMG2', 'TMG3', 'TMG4', 'TMG MILY', 'TMG SP'].map(c => '<option' + (S.classe === c ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></label>'
     + '</div>'
     + '<fieldset><legend>Ma moyenne générale en ce moment, à peu près</legend><div class="chips">'
     + MOYENNES.map(m => chip('moy', m.id, m.label, S.moy === m.id)).join('') + '</div>'
