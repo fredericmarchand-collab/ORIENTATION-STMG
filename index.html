@@ -140,7 +140,7 @@ footer.src{margin-top:22px;font-size:12.5px;color:var(--muted);max-width:72ch}
     <span class="deadline">Parcoursup : vœux du 18 janvier au 11 mars 2027</span>
   </header>
   <div id="app"></div>
-  <footer class="src">Repères établis en novembre 2026 d'après Onisep, l'IUT de Bordeaux, le ministère de l'Enseignement supérieur et le calendrier Parcoursup 2027. Les formations et les places changent chaque année : à vérifier sur parcoursup.gouv.fr.</footer>
+  <footer class="src">Repères établis en novembre et décembre 2026 d'après Onisep, l'IUT de Bordeaux, le ministère de l'Enseignement supérieur et le calendrier Parcoursup 2027. Les formations et les places changent chaque année : à vérifier sur parcoursup.gouv.fr.</footer>
 </div>
 <script>/** @license
  *
@@ -558,6 +558,7 @@ const DOMAINS = [
   { id: 'inter',  label: 'International, langues' },
   { id: 'logi',   label: 'Logistique, transport, achats' },
   { id: 'social', label: 'Social, accompagnement des personnes' },
+  { id: 'sante',  label: 'Santé, soin, psychologie' },
   { id: 'entre',  label: 'Créer ou reprendre une entreprise' },
   { id: 'secu',   label: 'Sécurité et défense (police, gendarmerie, armées)' }
 ];
@@ -581,6 +582,11 @@ const SUBS = [
   { id: 'tour.hotel',    dom: 'tour',  label: 'Hôtellerie, restauration' },
   { id: 'tour.event',    dom: 'tour',  label: 'Événementiel' },
   { id: 'tour.aerien',   dom: 'tour',  label: 'Aérien et aéroports' },
+  { id: 'sante.soin',    dom: 'sante', label: 'Soigner : infirmier, aide-soignant, petite enfance' },
+  { id: 'sante.psy',     dom: 'sante', label: 'Psychologie' },
+  { id: 'sante.reeduc',  dom: 'sante', label: 'Rééducation : orthophonie, ergothérapie, psychomotricité' },
+  { id: 'sante.medic',   dom: 'sante', label: 'Médecine, sage-femme, dentaire, pharmacie' },
+  { id: 'sante.gestion', dom: 'sante', label: 'Gestion et administration dans la santé' },
   { id: 'secu.police',   dom: 'secu',  label: 'Police nationale' },
   { id: 'secu.gend',     dom: 'secu',  label: 'Gendarmerie' },
   { id: 'secu.armee',    dom: 'secu',  label: 'Armées (Terre, Marine, Air et Espace)' }
@@ -597,7 +603,9 @@ const SUBTAGS = {
   'bachelor-info': ['num.appli', 'num.reseaux', 'num.web'],
   'bts-tour': ['tour.agences', 'tour.aerien', 'tour.event'], 'bts-mhr': ['tour.hotel', 'tour.event'],
   'bts-ci': ['tour.aerien'], 'bachelor': ['tour.event', 'tour.hotel', 'tour.agences'],
-  'concours-secu': ['secu.police', 'secu.gend', 'secu.armee']
+  'concours-secu': ['secu.police', 'secu.gend', 'secu.armee'],
+  'ifsi': ['sante.soin'], 'as-ap': ['sante.soin'], 'licence-psy': ['sante.psy'],
+  'reeduc': ['sante.reeduc'], 'lps': ['sante.medic'], 'bts-sp3s': ['sante.gestion']
 };
 
 /* Domaines supplémentaires pour des formations déjà au catalogue. */
@@ -930,15 +938,144 @@ FORMATIONS.push(
   }
 );
 
+/* Compléments du catalogue : santé et psychologie. */
+FORMATIONS.push(
+  {
+    id: 'ifsi', nom: 'Diplôme d\'État infirmier (IFSI)', type: 'Diplôme d\'État', duree: '3 ans (bac+3, grade licence)',
+    hz: { court: 1.5, moyen: 2, long: 1 }, alt: 1, altTxt: 'Selon l\'institut', ex: 2, cout: 'public', gen: 0,
+    dom: ['sante'], styles: ['contact', 'organiser'],
+    pourquoi: "Apprendre le métier d'infirmier en alternant cours et nombreux stages. Admission sur dossier via Parcoursup, ouverte à tous les bacs.",
+    vig: "Les cours comportent beaucoup de biologie, peu étudiée en STMG : à travailler tôt. Stages exigeants, horaires décalés. Une expérience auprès de personnes (stage, job, bénévolat) renforce le dossier.",
+    suite: "Emploi d'infirmier à l'hôpital, en clinique, en établissement médico-social ou en libéral (après expérience), puis spécialisations.",
+    local: "Sur Parcoursup, chercher « Diplôme d'État infirmier » en Gironde et en Nouvelle-Aquitaine.",
+    q: ["Comment montrer ma motivation quand je viens de STMG ?", "Comment me remettre à niveau en biologie ?"]
+  },
+  {
+    id: 'as-ap', nom: 'Aide-soignant ou auxiliaire de puériculture (diplômes d\'État)', type: 'Diplôme d\'État', duree: 'Environ 1 an',
+    hz: { court: 2, moyen: 1, long: 0.5 }, alt: 1, altTxt: 'Apprentissage possible selon l\'institut', ex: 1, cout: 'public', gen: 0,
+    dom: ['sante', 'social'], styles: ['contact'],
+    pourquoi: "Un métier de soin accessible rapidement : auprès d'adultes et de personnes âgées (aide-soignant) ou de jeunes enfants (auxiliaire de puériculture). Sélection sur dossier et entretien, dès 17 ans.",
+    vig: "Métier physique, avec des horaires décalés et des week-ends. La candidature se fait en général directement auprès de l'institut, avec ses propres dates.",
+    suite: "Emploi, ou poursuite plus tard vers le diplôme d'infirmier (avec le bac).",
+    local: "Chercher les instituts de formation (IFAS, IFAP) en Gironde et noter leurs dates d'inscription.",
+    q: ["Quelles dates d'inscription près de chez moi ?", "Aide-soignant d'abord ou IFSI directement avec mon dossier ?"]
+  },
+  {
+    id: 'licence-psy', nom: 'Licence de psychologie, puis master', type: 'Licence', duree: '5 ans (bac+5) pour être psychologue',
+    hz: { court: 0, moyen: 1, long: 2 }, alt: 0, altTxt: 'Formation à temps plein', ex: 3, cout: 'public', gen: 0,
+    dom: ['sante', 'social'], styles: ['contact', 'chiffres'],
+    pourquoi: "La voie universitaire vers le titre de psychologue : licence de psychologie (3 ans), puis master de psychologie (2 ans) avec au moins 500 heures de stage.",
+    vig: "Environ 20 % des bacheliers technologiques valident la licence en 3 ou 4 ans (Onisep), et moins d'un diplômé de licence sur deux est admis en master. Au programme : biologie, statistiques, anglais, beaucoup de lecture. Prévoir un plan B.",
+    suite: "Master puis titre de psychologue ; sinon métiers du social, des ressources humaines ou autre master.",
+    local: "Sur Parcoursup, chercher « Licence psychologie » à Bordeaux et lire les attendus et les réponses « oui, si ».",
+    q: ["Mon dossier permet-il de tenir en licence de psychologie ?", "Quel plan B si je ne suis pas admis en master ?"]
+  },
+  {
+    id: 'reeduc', nom: 'Orthophoniste, ergothérapeute, psychomotricien', type: 'Diplôme d\'État', duree: '3 ans (ergothérapie, psychomotricité) ou 5 ans (orthophonie)',
+    hz: { court: 0.5, moyen: 1.5, long: 2 }, alt: 0, altTxt: 'Formation à temps plein', ex: 3, cout: 'public', gen: 0,
+    dom: ['sante'], styles: ['contact', 'creer'],
+    pourquoi: "Aider des enfants et des adultes à retrouver ou développer le langage, le mouvement ou l'autonomie. Admission sur Parcoursup.",
+    vig: "Formations très sélectives, surtout l'orthophonie. Les matières regardées (français, sciences) pèsent lourd : parcours difficile depuis STMG, à doubler d'un plan B.",
+    suite: "Exercice en établissement de santé ou médico-social, ou en libéral.",
+    local: "À Bordeaux : orthophonie et psychomotricité à l'université, ergothérapie à l'institut du CHU. Lire chaque fiche Parcoursup.",
+    q: ["Quels critères sont regardés sur la fiche Parcoursup ?", "Quel plan B si je ne suis pas admis ?"]
+  },
+  {
+    id: 'lps', nom: 'Licence portail santé (médecine, sage-femme, dentaire, pharmacie)', type: 'Licence', duree: 'Études longues (6 ans ou plus selon la filière)',
+    hz: { court: 0, moyen: 0.5, long: 2 }, alt: 0, altTxt: 'Formation à temps plein', ex: 3, cout: 'public', gen: 0,
+    dom: ['sante'], styles: ['chiffres', 'contact'],
+    pourquoi: "Nouveauté de la rentrée 2027 : la licence portail santé remplace le PASS et la L.AS. Un vœu unique sur Parcoursup, avec le choix d'une discipline.",
+    vig: "Très sélectif et très scientifique : un parcours particulièrement difficile après un bac STMG. À envisager seulement avec un excellent dossier et un plan B.",
+    suite: "Entrée en 2e année de médecine, maïeutique, odontologie ou pharmacie selon le classement ; sinon poursuite dans la discipline choisie.",
+    local: "Sur Parcoursup (carte ouverte le 17 décembre 2026), chercher « licence portail santé » à Bordeaux.",
+    q: ["Quelle discipline choisir avec un bac STMG ?", "Quels résultats faut-il réellement pour y prétendre ?"]
+  },
+  {
+    id: 'bts-sp3s', nom: 'BTS SP3S - Services et prestations des secteurs sanitaire et social', type: 'BTS', duree: '2 ans (bac+2)',
+    hz: { court: 2, moyen: 1, long: 0.5 }, alt: 1, altTxt: 'Possible selon l\'établissement', ex: 2, cout: 'public', gen: 0,
+    dom: ['sante', 'social'], styles: ['organiser', 'contact'],
+    pourquoi: "Travailler dans la santé et le social côté gestion : accueil et suivi des usagers, dossiers, prestations (mutuelles, organismes sociaux, établissements). Ce n'est pas un métier de soin.",
+    vig: "Les bacheliers ST2S y sont nombreux : en STMG, expliquer clairement son projet.",
+    suite: "Emploi en mutuelle, organisme social ou établissement de santé, ou licence professionnelle.",
+    local: "Sur Parcoursup, chercher « BTS SP3S », département 33.",
+    q: ["Quelle place pour un bachelier STMG dans cette section ?", "Quels métiers concrets à la sortie ?"]
+  }
+);
+
 FORMATIONS.forEach(f => {
   f.sub = SUBTAGS[f.id] || [];
   if (DOMADD[f.id]) f.dom = f.dom.concat(DOMADD[f.id]);
 });
 
-const METIERS_MAJ = "Conditions relevées en novembre 2026 sur des sites officiels et d'information. Elles changent : à confirmer sur le site officiel avant toute candidature.";
+const METIERS_MAJ = "Conditions relevées en novembre et décembre 2026 sur des sites officiels et d'information. Elles changent : à confirmer sur le site officiel avant toute candidature.";
 
 /* Catégorie « métier précis » : le chemin réel pour y arriver depuis un bac STMG. */
 const METIERS = [
+  {
+    id: 'psy', famille: 'Santé et psychologie', label: "Psychologue",
+    dom: ['sante'], sub: ['sante.psy'], lies: ['licence-psy'],
+    intro: "Le titre de psychologue est protégé : il faut cinq années d'études à l'université.",
+    voies: [
+      ["1. Licence de psychologie (3 ans)", "Via Parcoursup, ouverte à tous les bacs. Biologie, statistiques, anglais et travail personnel important."],
+      ["2. Master de psychologie (2 ans)", "Candidature sur la plateforme Mon Master, très sélective : moins d'un diplômé de licence sur deux est admis (Onisep)."],
+      ["3. Stage et titre", "Au moins 500 heures de stage pendant le master pour obtenir le titre de psychologue."]
+    ],
+    stmg: "Le bac STMG permet de s'inscrire, mais environ 20 % des bacheliers technologiques valident la licence en 3 ou 4 ans (Onisep). C'est possible, avec un travail régulier dès la première année.",
+    vig: "Un psychologue n'est pas un psychiatre (qui est médecin). Prévoir un plan B : carrières sociales, travail social, ressources humaines.",
+    ou: "Onisep (dossier « études de psycho »), Parcoursup, Mon Master, journées portes ouvertes de l'université de Bordeaux.",
+    q: ["Qu'est-ce qui m'attire : écouter, comprendre, accompagner ? D'autres métiers y répondent-ils ?", "Quel plan B si la licence ou le master ne fonctionne pas ?"]
+  },
+  {
+    id: 'infirmier', famille: 'Santé et psychologie', label: "Infirmier, infirmière",
+    dom: ['sante'], sub: ['sante.soin'], lies: ['ifsi', 'as-ap'],
+    intro: "Le métier s'apprend en trois ans dans un institut de formation en soins infirmiers (IFSI).",
+    voies: [
+      ["IFSI par Parcoursup", "Avec le bac (toutes séries) ; sélection sur dossier, sans concours ; formation de 3 ans avec la moitié du temps en stage."],
+      ["En passant par aide-soignant", "Environ 1 an de formation, puis poursuite possible vers le diplôme d'infirmier."]
+    ],
+    stmg: "Le bac STMG permet de candidater. Le dossier, la motivation écrite et la découverte du métier sont déterminants.",
+    vig: "Biologie à travailler, stages exigeants, horaires de jour, de nuit et de week-end.",
+    ou: "Parcoursup, journées portes ouvertes des IFSI de Gironde.",
+    q: ["Quelle expérience auprès de patients ou de personnes puis-je avoir cette année ?", "Quel plan B si je ne suis pas admis en IFSI ?"]
+  },
+  {
+    id: 'asap', famille: 'Santé et psychologie', label: "Aide-soignant, auxiliaire de puériculture",
+    dom: ['sante'], sub: ['sante.soin'], lies: ['as-ap'],
+    intro: "Deux diplômes d'État préparés en environ un an.",
+    voies: [
+      ["Institut de formation (IFAS ou IFAP)", "17 ans au moins à l'entrée ; sélection sur dossier et entretien ; dates propres à chaque institut."]
+    ],
+    stmg: "Aucun bac particulier n'est exigé. Avec le bac STMG, la poursuite vers infirmier reste ouverte.",
+    vig: "Métier physique et humainement exigeant, horaires décalés.",
+    ou: "Onisep et instituts de formation de Gironde.",
+    q: ["Auprès de quel public ai-je envie de travailler ?", "Quand ouvrent les inscriptions des instituts proches ?"]
+  },
+  {
+    id: 'reeducation', famille: 'Santé et psychologie', label: "Orthophoniste, ergothérapeute, psychomotricien",
+    dom: ['sante'], sub: ['sante.reeduc'], lies: ['reeduc'],
+    intro: "Trois métiers de la rééducation, chacun avec son diplôme.",
+    voies: [
+      ["Orthophoniste", "5 ans, admission sur Parcoursup ; formation paramédicale parmi les plus sélectives."],
+      ["Ergothérapeute", "3 ans, admission sur Parcoursup."],
+      ["Psychomotricien", "3 ans, admission sur Parcoursup."]
+    ],
+    stmg: "Candidature possible avec le bac STMG, mais les matières examinées (français, sciences) rendent l'accès difficile.",
+    vig: "Construire un plan B sérieux, et lire les attendus de chaque fiche avant de faire un vœu.",
+    ou: "Parcoursup, université de Bordeaux, institut d'ergothérapie du CHU de Bordeaux.",
+    q: ["Que dit la fiche Parcoursup sur les candidats admis ?", "Quel autre métier de l'accompagnement pourrait me convenir ?"]
+  },
+  {
+    id: 'medical', famille: 'Santé et psychologie', label: "Médecin, sage-femme, dentiste, pharmacien",
+    dom: ['sante'], sub: ['sante.medic'], lies: ['lps'],
+    intro: "À partir de la rentrée 2027, l'accès passe par la licence portail santé.",
+    voies: [
+      ["Licence portail santé", "Un vœu unique sur Parcoursup ; entrée en 2e année sur classement."]
+    ],
+    stmg: "Rien n'interdit de candidater, mais le programme est très scientifique : l'écart avec la STMG est grand.",
+    vig: "Études longues et très sélectives : un plan B est indispensable.",
+    ou: "Parcoursup et université de Bordeaux.",
+    q: ["Mon niveau en sciences est-il suffisant ?", "Quel autre métier de santé correspond à ce que je recherche ?"]
+  },
   {
     id: 'pnc', famille: 'Tourisme et aérien', label: "Hôtesse de l'air, steward (personnel navigant)",
     dom: ['tour', 'inter'], sub: ['tour.aerien'], lies: ['bts-tour', 'bts-ci', 'bts-mco'],
@@ -1024,6 +1161,11 @@ function newState() {
 function overlap(a, b) { return a.filter(x => b.includes(x)); }
 
 const METIER_KEYS = {
+  psy: ['psycholog', ' psy ', 'psycho '],
+  infirmier: ['infirm'],
+  asap: ['aide-soignant', 'aide soignant', 'puericult'],
+  reeducation: ['orthophon', 'ergotherap', 'psychomot'],
+  medical: ['medecin', 'sage-femme', 'sage femme', 'dentiste', 'chirurgien', 'pharmacien'],
   pnc: ['hotesse', 'steward', 'navigant', 'cabin', 'pnc', 'avion'],
   police: ['polic', 'gardien de la paix', 'cadet', 'crs'],
   gend: ['gendarm', 'gign'],
@@ -1460,7 +1602,7 @@ function buildPdf(jsPDF, s) {
     y += ls.length * LH(9) + 1.6;
   });
   y += 2;
-  const src = split('Sources : Onisep (après le bac STMG, prépa ECT), plaquettes de l\'IUT de Bordeaux, note SIES 2026 sur la réussite en BTS, rapport du ministère sur les bacheliers technologiques, calendrier Parcoursup 2027, sites de recrutement de la police nationale, de la gendarmerie et des armées, DGAC. Les offres et les places changent chaque année : toujours vérifier sur parcoursup.gouv.fr.', CW, 8, false);
+  const src = split('Sources : Onisep (après le bac STMG, prépa ECT), plaquettes de l\'IUT de Bordeaux, note SIES 2026 sur la réussite en BTS, rapport du ministère sur les bacheliers technologiques, calendrier Parcoursup 2027, sites de recrutement de la police nationale, de la gendarmerie et des armées, DGAC, Onisep (santé et psychologie), CIDJ (licence portail santé). Les offres et les places changent chaque année : toujours vérifier sur parcoursup.gouv.fr.', CW, 8, false);
   fs(8, false); col(GREY); put(src, M, y, 8);
 
   /* Pieds de page */
